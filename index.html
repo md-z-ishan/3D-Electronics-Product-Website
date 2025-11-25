@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ElectroShop – 3D + Offers + Reviews (All Images Work)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        /* ==== VARIABLES ==== */
+        :root {
+            --bg: #f8f9fc;
+            --card: rgba(255, 255, 255, 0.94);
+            --text: #1a1a2e;
+            --primary: #ff3366;
+            --accent: #0066ff;
+            --border: #e2e8f0;
+            --shadow: 0 15px 45px rgba(0, 0, 0, .12);
+            --radius: 1.5rem;
+            --transition: all .5s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg: #0a0e17;
+            --card: rgba(20, 25, 40, 0.96);
+            --text: #e6edf3;
+            --primary: #ff6699;
+            --accent: #3399ff;
+            --border: #2d3748;
+            --shadow: 0 15px 45px rgba(0, 0, 0, .35);
+        }
+
+        /* ==== BASE ==== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: auto;
+            padding: 0 1.5rem;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* ==== HEADER ==== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, .9);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--text);
+            font-weight: 600;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .icons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .icons span {
+            cursor: pointer;
+            font-size: 1.5rem;
+            position: relative;
+        }
+
+        .count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: var(--primary);
+            color: #fff;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            font-size: .7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .mobile-menu {
+            display: none;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 28px;
+            height: 3px;
+            background: var(--text);
+            margin: 5px 0;
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 300px;
+            height: 100vh;
+            background: var(--card);
+            backdrop-filter: blur(12px);
+            padding: 2rem;
+            transition: left .4s;
+            z-index: 999;
+        }
+
+        .mobile-nav.active {
+            left: 0;
+        }
+
+        .mobile-nav ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+            margin-top: 4rem;
+        }
+
+        .mobile-nav a {
+            font-weight: 600;
+            color: var(--text);
+            font-size: 1.1rem;
+        }
+
+        /* ==== HERO ==== */
+        .hero {
+            position: relative;
+            height: 90vh;
+            overflow: hidden;
+            perspective: 1500px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=3840&q=80') center/cover;
+            filter: brightness(.6);
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent, var(--bg)90%);
+        }
+
+        .hero-content {
+            position: absolute;
+            bottom: 15%;
+            left: 5%;
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: .8rem;
+            background: linear-gradient(to right, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-big {
+            background: var(--primary);
+            color: #fff;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(255, 51, 102, .4);
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .cta-big:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 51, 102, .5);
+        }
+
+        /* ==== TOOLBAR ==== */
+        .toolbar {
+            padding: 2rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1 1 300px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--card);
+            color: var(--text);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(255, 51, 102, .15);
+        }
+
+        .search-box::before {
+            content: 'search';
+            font-family: 'Material Icons';
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+            font-size: 1.4rem;
+        }
+
+        .price-slider {
+            flex: 1 1 250px;
+        }
+
+        .price-slider input[type=range] {
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: #ddd;
+            outline: none;
+        }
+
+        .price-slider input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+        }
+
+        .filter select {
+            padding: .9rem 1.2rem;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--card);
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        /* ==== 3D PRODUCT CARD ==== */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .product {
+            perspective: 1200px;
+            position: relative;
+            height: 460px;
+            cursor: pointer;
+        }
+
+        .product-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform .8s cubic-bezier(.175, .885, .32, 1.275);
+        }
+
+        .product:hover .product-inner {
+            transform: rotateY(180deg);
+        }
+
+        .product-front,
+        .product-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            background: var(--card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .product-front {
+            z-index: 2;
+        }
+
+        .product-back {
+            transform: rotateY(180deg);
+        }
+
+        .product-img {
+            height: 250px;
+            overflow: hidden;
+            background: #f8f9fa;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform .6s;
+        }
+
+        .product:hover .product-img img {
+            transform: scale(1.15);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .product h3 {
+            font-size: 1.28rem;
+            margin-bottom: .5rem;
+            font-weight: 600;
+        }
+
+        .price {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: .6rem 0;
+        }
+
+        .desc {
+            font-size: .95rem;
+            color: #64748b;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .actions {
+            display: flex;
+            gap: .8rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: .9rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #0055cc;
+        }
+
+        .badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--primary);
+            color: #fff;
+            padding: .3rem .8rem;
+            border-radius: 12px;
+            font-size: .75rem;
+            font-weight: 700;
+            z-index: 3;
+        }
+
+        /* ==== OFFERS ==== */
+        .offers {
+            background: linear-gradient(135deg, #ff6b81, #feca57);
+            padding: 4rem 0;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .offers::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0,0 L100,30 L100,100 L0,70 Z" fill="rgba(255,255,255,0.1)"/></svg>') center/cover;
+        }
+
+        .offer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .offer-card {
+            background: rgba(255, 255, 255, .15);
+            backdrop-filter: blur(12px);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .2);
+            transition: var(--transition);
+        }
+
+        .offer-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .offer-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: .5rem;
+        }
+
+        .offer-card .old-price {
+            text-decoration: line-through;
+            opacity: .7;
+        }
+
+        .offer-card .new-price {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: .5rem 0;
+        }
+
+        .offer-card .timer {
+            font-family: monospace;
+            font-size: 1.1rem;
+            background: rgba(0, 0, 0, .3);
+            padding: .5rem 1rem;
+            border-radius: 8px;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        /* ==== CATEGORIES ==== */
+        .categories {
+            padding: 4rem 0;
+            background: var(--card);
+            border-top: 1px solid var(--border);
+        }
+
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cat-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.2rem;
+            height: 180px;
+            cursor: pointer;
+        }
+
+        .cat-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .6s;
+        }
+
+        .cat-card:hover img {
+            transform: scale(1.15);
+        }
+
+        .cat-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, .7));
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+        }
+
+        .cat-overlay h3 {
+            color: #fff;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        /* ==== REVIEWS ==== */
+        .reviews {
+            padding: 4rem 0;
+            background: var(--bg);
+        }
+
+        .review-carousel {
+            display: flex;
+            overflow: hidden;
+            gap: 2rem;
+            padding: 1rem 0;
+        }
+
+        .review-card {
+            background: var(--card);
+            border-radius: 1.2rem;
+            padding: 2rem;
+            flex: 0 0 350px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .review-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .stars {
+            color: #f39c12;
+            margin-bottom: .5rem;
+        }
+
+        .review-text {
+            font-style: italic;
+            color: #555;
+            margin: 1rem 0;
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+        }
+
+        .reviewer img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* ==== NEWSLETTER ==== */
+        .newsletter {
+            background: var(--accent);
+            color: #fff;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter p {
+            margin-bottom: 1.5rem;
+        }
+
+        .newsletter form {
+            display: flex;
+            max-width: 500px;
+            margin: auto;
+            gap: .5rem;
+        }
+
+        .newsletter input {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+        }
+
+        .newsletter button {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .newsletter button:hover {
+            transform: scale(1.05);
+        }
+
+        /* ==== MINI‑CART ==== */
+        .cart-drawer {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 380px;
+            height: 100vh;
+            background: var(--card);
+            box-shadow: -8px 0 32px rgba(0, 0, 0, .15);
+            transition: right .4s;
+            z-index: 1500;
+            overflow-y: auto;
+        }
+
+        .cart-drawer.active {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cart-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-info h4 {
+            font-size: 1rem;
+            margin-bottom: .2rem;
+        }
+
+        .qty-control {
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+        }
+
+        .qty-control button {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .cart-total {
+            padding: 1rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: right;
+            border-top: 1px solid var(--border);
+        }
+
+        .checkout-btn {
+            margin: 1rem;
+            background: var(--primary);
+            color: #fff;
+            padding: .9rem;
+            border: none;
+            border-radius: 8px;
+            width: 100%;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .checkout-btn:hover {
+            opacity: .9;
+        }
+
+        /* ==== LOADER & TOAST ==== */
+        .loader {
+            margin: 3rem auto;
+            width: 50px;
+            height: 50px;
+            border: 6px solid #f3f3f3;
+            border-top: 6px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loader.active {
+            display: block;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: #fff;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .3s, visibility .3s;
+            z-index: 1000;
+            white-space: nowrap;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .2);
+        }
+
+        .toast.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ==== FOOTER ==== */
+        footer {
+            background: var(--accent);
+            color: #fff;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        footer a {
+            color: #ff6699;
+            margin: 0 .8rem;
+            transition: color .3s;
+        }
+
+        footer a:hover {
+            color: #fff;
+        }
+
+        /* ==== RESPONSIVE ==== */
+        @media(max-width:992px) {
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media(max-width:768px) {
+            .header-inner {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product {
+                height: 440px;
+            }
+
+            .newsletter form {
+                flex-direction: column;
+            }
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.7.0/dist/vanilla-tilt.min.js"></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-inner">
+            <div class="logo">ElectroShop</div>
+            <nav>
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#offers">Offers</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                </ul>
+            </nav>
+            <div class="icons">
+                <span class="material-icons" onclick="toggleWishlist()">favorite_border</span><span id="wish-count"
+                    class="count">0</span>
+                <span class="material-icons" onclick="toggleCart()">shopping_cart</span><span id="cart-count"
+                    class="count">0</span>
+                <span class="material-icons" onclick="toggleTheme()">brightness_6</span>
+            </div>
+            <div class="mobile-menu" onclick="toggleMobileMenu()"><span></span><span></span><span></span></div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="hero" class="hero">
+        <div class="hero-bg"></div>
+        <div class="container hero-content">
+            <h1>3D Tech Galaxy</h1>
+            <p>Flip, tilt, shop – in stunning 3D!</p>
+            <a href="#offers" class="cta-big">See Flash Deals</a>
+        </div>
+    </section>
+
+    <!-- TOOLBAR -->
+    <div class="container toolbar">
+        <div class="search-box"><input type="text" id="searchInput" placeholder="Search products..."
+                onkeyup="filterProducts()"></div>
+        <div class="price-slider">
+            <input type="range" min="0" max="5000" value="5000" id="priceRange" oninput="filterProducts()">
+            <span style="font-size:0.9rem;color:#666;">Max: $<span id="priceValue">5000</span></span>
+        </div>
+        <div class="filter">
+            <select id="categoryFilter" onchange="filterProducts()">
+                <option value="all">All</option>
+                <option value="laptop">Laptops</option>
+                <option value="phone">Phones</option>
+                <option value="audio">Audio</option>
+                <option value="watch">Watches</option>
+                <option value="camera">Cameras</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- OFFERS -->
+    <section id="offers" class="offers">
+        <div class="container">
+            <h2 style="text-align:center;font-size:2.8rem;margin-bottom:2rem;color:#fff;">Flash Sale Ends In</h2>
+            <div id="countdown" style="text-align:center;font-size:2rem;margin-bottom:2rem;color:#fff;"></div>
+            <div class="offer-grid">
+                <div class="offer-card">
+                    <h3>iPhone 15 Pro Max</h3>
+                    <p class="old-price">$1599</p>
+                    <p class="new-price">$1299</p>
+                    <p class="timer" id="timer1">Loading...</p>
+                </div>
+                <div class="offer-card">
+                    <h3>MacBook Pro M3</h3>
+                    <p class="old-price">$1999</p>
+                    <p class="new-price">$1699</p>
+                    <p class="timer" id="timer2">Loading...</p>
+                </div>
+                <div class="offer-card">
+                    <h3>Sony WH-1000XM5</h3>
+                    <p class="old-price">$399</p>
+                    <p class="new-price">$299</p>
+                    <p class="timer" id="timer3">Loading...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="cat-grid">
+                <div class="cat-card"><img
+                        src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80"
+                        alt="Laptops">
+                    <div class="cat-overlay">
+                        <h3>Laptops</h3>
+                    </div>
+                </div>
+                <div class="cat-card"><img
+                        src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=800&q=80"
+                        alt="Phones">
+                    <div class="cat-overlay">
+                        <h3>Phones</h3>
+                    </div>
+                </div>
+                <div class="cat-card"><img
+                        src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80"
+                        alt="Audio">
+                    <div class="cat-overlay">
+                        <h3>Audio</h3>
+                    </div>
+                </div>
+                <div class="cat-card"><img
+                        src="https://images.unsplash.com/photo-1516035069371-2a7e2b8f3b9e?auto=format&fit=crop&w=800&q=80"
+                        alt="Cameras">
+                    <div class="cat-overlay">
+                        <h3>Cameras</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" class="container">
+        <h2 class="section-title">3D Product Gallery</h2>
+        <div class="product-grid" id="productGrid"></div>
+        <div class="loader" id="loader"></div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews" class="reviews">
+        <div class="container">
+            <h2 class="section-title">What Customers Say</h2>
+            <div class="review-carousel" id="reviewCarousel">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Best laptop I've ever owned. The 3D flip is so cool!"</p>
+                    <div class="reviewer"><img src="https://randomuser.me/api/portraits/men/32.jpg"
+                            alt="John"><strong>John D.</strong></div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★☆</div>
+                    <p class="review-text">"Fast delivery, but wish there was more color options."</p>
+                    <div class="reviewer"><img src="https://randomuser.me/api/portraits/women/44.jpg"
+                            alt="Sarah"><strong>Sarah K.</strong></div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"The tilt effect makes shopping fun!"</p>
+                    <div class="reviewer"><img src="https://randomuser.me/api/portraits/men/45.jpg"
+                            alt="Mike"><strong>Mike L.</strong></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Get 10% Off Your First Order</h2>
+            <p>Subscribe and never miss a deal!</p>
+            <form onsubmit="event.preventDefault();showToast('Subscribed!');this.reset();">
+                <input type="email" placeholder="Your email" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- MINI‑CART -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Your Cart</h3><span class="material-icons" onclick="toggleCart()">close</span>
+        </div>
+        <div id="cartItems"></div>
+        <div class="cart-total">Total: $<span id="cartTotal">0</span></div>
+        <button class="checkout-btn" onclick="checkout()">Checkout</button>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>© 2025 ElectroShop. All rights reserved.</p>
+            <div><a href="#">Privacy</a> | <a href="#">Terms</a> | <a href="#">Support</a></div>
+        </div>
+    </footer>
+
+    <script>
+        /* ==== 18 PRODUCTS – WITH REAL IMAGE URLS ==== */
+        const allProducts = [
+            { id: 1, name: "MacBook Pro M3 Max", price: 3499, category: "laptop", img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=80", desc: "M3 Max, 48 GB RAM.", specs: { CPU: "M3 Max", RAM: "48 GB" }, badge: "NEW" },
+            { id: 2, name: "iPhone 15 Pro Max", price: 1299, category: "phone", img: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=600&q=80", desc: "A17 Pro, titanium.", specs: { Chip: "A17 Pro", Camera: "48 MP" }, badge: "BEST" },
+            { id: 3, name: "Sony WH-1000XM5", price: 399, category: "audio", img: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=600&q=80", desc: "Best ANC, 30 hr.", specs: { ANC: "Yes", Battery: "30 hrs" } },
+            { id: 4, name: "Apple Watch Ultra 2", price: 799, category: "watch", img: "https://images.unsplash.com/photo-1551816230-ef5deaed4a26?auto=format&fit=crop&w=600&q=80", desc: "Titanium, 36 hr.", specs: { Case: "Titanium", Battery: "36 hrs" } },
+            { id: 5, name: "Samsung S24 Ultra", price: 1299, category: "phone", img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=600&q=80", desc: "200 MP, S‑Pen.", specs: { Camera: "200 MP", SPen: "Yes" } },
+            { id: 6, name: "Bose QC Ultra", price: 299, category: "audio", img: "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=600&q=80", desc: "Spatial audio.", specs: { ANC: "Yes", Battery: "24 hrs" } },
+            { id: 7, name: "Sony A7 IV", price: 2499, category: "camera", img: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=600&q=80", desc: "33 MP, 4K 60p.", specs: { Sensor: "33 MP", Video: "4K 60p" } },
+            { id: 8, name: "Dell XPS 17", price: 2899, category: "laptop", img: "https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?auto=format&fit=crop&w=600&q=80", desc: "17\" 4K, RTX 4080.", specs: { CPU: "i9", GPU: "RTX 4080" } },
+            { id: 9, name: "AirPods Pro 2", price: 249, category: "audio", img: "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=600&q=80", desc: "ANC, Spatial.", specs: { ANC: "Yes", Chip: "H2" } },
+            { id: 10, name: "GoPro HERO12", price: 399, category: "camera", img: "https://images.unsplash.com/photo-1544829728-e5cb9eedc20e?auto=format&fit=crop&w=600&q=80", desc: "5.3K60.", specs: { Video: "5.3K60", Stabilization: "HyperSmooth" } },
+            { id: 11, name: "Razer Blade 16", price: 3599, category: "laptop", img: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=600&q=80", desc: "QHD+ 240 Hz.", specs: { GPU: "RTX 4090", Display: "240 Hz" } },
+            { id: 12, name: "DJI Mini 4 Pro", price: 759, category: "camera", img: "https://images.unsplash.com/photo-1579829366248-204fe8413f31?auto=format&fit=crop&w=600&q=80", desc: "Under 249 g.", specs: { Weight: "<249 g", Flight: "34 min" } },
+            { id: 13, name: "Galaxy Z Fold6", price: 1899, category: "phone", img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=600&q=80", desc: "Foldable.", specs: { Main: "7.6\"", Camera: "200 MP" } },
+            { id: 14, name: "Sony WF-1000XM5", price: 299, category: "audio", img: "https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=600&q=80", desc: "True wireless.", specs: { ANC: "Yes", Battery: "8 hrs" } },
+            { id: 15, name: "Canon EOS R5", price: 3899, category: "camera", img: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=600&q=80", desc: "45 MP, 8K.", specs: { Sensor: "45 MP", Video: "8K" } },
+            { id: 16, name: "Surface Laptop 7", price: 2199, category: "laptop", img: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=600&q=80", desc: "Copilot+.", specs: { CPU: "Snapdragon", AI: "Copilot+" } },
+            { id: 17, name: "Bose SoundLink", price: 149, category: "audio", img: "https://images.unsplash.com/photo-1589003077984-894e133dabab?auto=format&fit=crop&w=600&q=80", desc: "IP67.", specs: { IP: "IP67", Battery: "12 hrs" } },
+            { id: 18, name: "Apple Vision Pro", price: 3499, category: "watch", img: "https://images.unsplash.com/photo-1542751110-97427bbecf20?auto=format&fit=crop&w=600&q=80", desc: "Spatial computing.", specs: { Display: "Micro‑OLED", Chip: "M2" } }
+        ];
+
+        let displayed = 6;
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+
+        /* ==== RENDER ==== */
+        function renderProducts(start = 0, end = displayed) {
+            const grid = document.getElementById('productGrid');
+            if (start === 0) grid.innerHTML = '';
+            const frag = document.createDocumentFragment();
+            for (let i = start; i < end && i < allProducts.length; i++) {
+                const p = allProducts[i];
+                const div = document.createElement('div');
+                div.className = 'product tilt';
+                div.dataset.id = p.id;
+                let specs = '';
+                for (const [k, v] of Object.entries(p.specs)) specs += `<li><span>${k}</span><span>${v}</span></li>`;
+                div.innerHTML = `
+      ${p.badge ? `<div class="badge">${p.badge}</div>` : ''}
+      <div class="product-inner">
+        <div class="product-front">
+          <div class="product-img"><img src="${p.img}" alt="${p.name}" loading="lazy"></div>
+          <div class="product-info">
+            <h3>${p.name}</h3>
+            <p class="price">$${p.price}</p>
+            <p class="desc">${p.desc}</p>
+            <div class="actions">
+              <button class="btn btn-primary" onclick="addToCart(${p.id})">Add</button>
+              <button class="btn btn-outline material-icons" onclick="toggleWish(${p.id})">${wishlist.includes(p.id) ? 'favorite' : 'favorite_border'}</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-back">
+          <div class="product-info" style="padding-top:2rem;">
+            <h3>${p.name}</h3>
+            <ul class="specs-list">${specs}</ul>
+            <div class="actions" style="margin-top:1.5rem;">
+              <button class="btn btn-primary" onclick="addToCart(${p.id})">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+                frag.appendChild(div);
+            }
+            grid.appendChild(frag);
+            VanillaTilt.init(document.querySelectorAll(".tilt"), { max: 15, speed: 400, glare: true, "max-glare": 0.3 });
+            gsap.from(grid.lastElementChild, { y: 120, opacity: 0, duration: 0.9, ease: "back.out(1.7)" });
+        }
+        renderProducts();
+
+        /* ==== INFINITE SCROLL & FILTER ==== */
+        window.addEventListener('scroll', () => { if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 1200 && displayed < allProducts.length) { document.getElementById('loader').classList.add('active'); setTimeout(() => { displayed += 6; renderProducts(displayed - 6, displayed); document.getElementById('loader').classList.remove('active'); }, 800); } });
+        function filterProducts() { const t = document.getElementById('searchInput').value.toLowerCase(), c = document.getElementById('categoryFilter').value, m = document.getElementById('priceRange').value; document.getElementById('priceValue').textContent = m; let f = allProducts.filter(p => p.name.toLowerCase().includes(t) && (c === 'all' || p.category === c) && p.price <= m); displayed = Math.min(6, f.length); renderProducts(0, displayed); }
+
+        /* ==== CART ==== */
+        function addToCart(id) { cart.push(id); localStorage.setItem('cart', JSON.stringify(cart)); updateCartUI(); showToast('Added!'); }
+        function removeFromCart(i) { cart.splice(i, 1); localStorage.setItem('cart', JSON.stringify(cart)); updateCartUI(); }
+        function changeQty(i, d) { const cur = cart.filter((_, x) => x === i).length + d; if (cur <= 0) { removeFromCart(i); return; } for (let j = 0; j < Math.abs(d); j++)d > 0 ? cart.push(cart[i]) : cart.splice(i, 1); localStorage.setItem('cart', JSON.stringify(cart)); updateCartUI(); }
+        function updateCartUI() { document.getElementById('cart-count').textContent = cart.length; const d = document.getElementById('cartItems'); d.innerHTML = ''; if (!cart.length) { d.innerHTML = '<p style="text-align:center;padding:2rem;color:#888;">Empty</p>'; document.getElementById('cartTotal').textContent = '0'; return; } const map = {}; cart.forEach(id => map[id] = (map[id] || 0) + 1); let tot = 0; Object.entries(map).forEach(([id, qty]) => { const p = allProducts.find(x => x.id == id); tot += p.price * qty; const el = document.createElement('div'); el.className = 'cart-item'; el.innerHTML = `<img src="${p.img}" alt="${p.name}"><div class="cart-item-info"><h4>${p.name}</h4><p>$${p.price} × ${qty}</p></div><div class="qty-control"><button onclick="changeQty(${cart.indexOf(+id)},-1)">-</button><span>${qty}</span><button onclick="changeQty(${cart.indexOf(+id)},1)">+</button></div><span class="material-icons" style="cursor:pointer;color:#ff3b5c;" onclick="removeFromCart(${cart.indexOf(+id)})">delete</span>`; d.appendChild(el); }); document.getElementById('cartTotal').textContent = tot; }
+        function toggleCart() { document.getElementById('cartDrawer').classList.toggle('active'); if (document.getElementById('cartDrawer').classList.contains('active')) updateCartUI(); }
+        function checkout() { if (!cart.length) return showToast('Empty'); alert(`Total: $${document.getElementById('cartTotal').textContent}`); cart = []; localStorage.setItem('cart', JSON.stringify(cart)); updateCartUI(); toggleCart(); }
+
+        /* ==== WISHLIST, THEME, MENU, TOAST ==== */
+        function toggleWish(id) { const i = wishlist.indexOf(id); i > -1 ? wishlist.splice(i, 1) : wishlist.push(id); localStorage.setItem('wishlist', JSON.stringify(wishlist)); document.getElementById('wish-count').textContent = wishlist.length; document.querySelectorAll(`[data-id="${id}"] .material-icons`).forEach(ic => ic.textContent = wishlist.includes(id) ? 'favorite' : 'favorite_border'); }
+        function toggleTheme() { const dark = document.documentElement.getAttribute('data-theme') === 'dark'; document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark'); localStorage.setItem('theme', dark ? 'light' : 'dark'); }
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        function toggleMobileMenu() { document.getElementById('mobileNav').classList.toggle('active'); }
+        function showToast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2500); }
+
+        /* ==== COUNTDOWN ==== */
+        function startCountdown() { const end = Date.now() + 24 * 60 * 60 * 1000; setInterval(() => { const diff = end - Date.now(); const h = Math.floor(diff / (1000 * 60 * 60)), m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)), s = Math.floor((diff % (1000 * 60)) / 1000); document.getElementById('countdown').textContent = `${h}h ${m}m ${s}s`;['timer1', 'timer2', 'timer3'].forEach(id => document.getElementById(id).textContent = `${h}h ${m}m ${s}s`); }, 1000); }
+        startCountdown();
+
+        /* ==== INIT ==== */
+        updateCartUI(); document.getElementById('wish-count').textContent = wishlist.length;
+        document.getElementById('priceRange').addEventListener('input', () => document.getElementById('priceValue').textContent = document.getElementById('priceRange').value);
+    </script>
+</body>
+
+</html>
